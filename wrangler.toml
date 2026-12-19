@@ -1,16 +1,12 @@
 name = "nicholasferrara-net"
-main = "build/worker/index.js"
-compatibility_date = "2025-07-18"
+main = "./workers/app.ts"
+compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = true
 
 routes = [
   { pattern = "nicholasferrara.net", custom_domain = true },
 ]
-
-[assets]
-directory = "./public"
-binding = "ASSETS"
 
 [observability]
 enabled = true

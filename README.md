@@ -1,7 +1,7 @@
 # Nicholas Ferrara's Personal Website
 
-Personal portfolio and contact site built with Remix and deployed on Cloudflare
-Workers. The main branch is deployed to
+Personal portfolio and contact site built with React Router and deployed on
+Cloudflare Workers. The main branch is deployed to
 [nicholasferrara.net](https://nicholasferrara.net).
 
 ## Quick Setup
@@ -17,7 +17,8 @@ Visit [localhost:8788](http://localhost:8788)
 
 ## Tech Stack
 
-- **Remix** - Full-stack React framework with server-side rendering
+- **React Router 8** (framework mode) - Full-stack React framework with
+  server-side rendering, built with Vite and the Cloudflare Vite plugin
 - **Cloudflare Workers** - Server-side rendering at the edge, with static assets
   served by Workers static assets
 - **TypeScript** - Type safety and better developer experience
@@ -25,13 +26,13 @@ Visit [localhost:8788](http://localhost:8788)
 
 ## Development
 
-| Command         | Description              |
-| --------------- | ------------------------ |
-| `npm run dev`   | Development server       |
-| `npm run build` | Production build         |
-| `npm run start` | Preview production build |
-| `npm run lint`  | Fix formatting/linting   |
-| `npm run types` | Check TypeScript errors  |
+| Command             | Description              |
+| ------------------- | ------------------------ |
+| `npm run dev`       | Development server       |
+| `npm run build`     | Production build         |
+| `npm run preview`   | Preview production build |
+| `npm run lint`      | Fix formatting/linting   |
+| `npm run typecheck` | Check TypeScript errors  |
 
 ## Environment Variables
 

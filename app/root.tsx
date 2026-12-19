@@ -1,21 +1,17 @@
-import type { LinksFunction } from "@remix-run/cloudflare";
-import { cssBundleHref } from "@remix-run/css-bundle";
+import picoStyles from "@picocss/pico/css/pico.red.min.css?url";
 import {
   Links,
-  LiveReload,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
   isRouteErrorResponse,
   useRouteError,
-} from "@remix-run/react";
-import picoStyles from "@picocss/pico/css/pico.red.min.css";
-import { ClientOnly } from "./components/ClientOnly";
+  type LinksFunction,
+} from "react-router";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: picoStyles },
-  ...(cssBundleHref ? [{ rel: "stylesheet", href: cssBundleHref }] : []),
 ];
 
 export default function App() {
@@ -38,9 +34,6 @@ export default function App() {
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "dc81b4e6cf9d473c989c166d7c5bdd8c"}'
         />
-        <ClientOnly>
-          <LiveReload />
-        </ClientOnly>
       </body>
     </html>
   );

@@ -1,6 +1,9 @@
-import type { MetaFunction } from "@remix-run/cloudflare";
-import { LoaderFunctionArgs } from "@remix-run/cloudflare";
-import { useLoaderData } from "@remix-run/react";
+import { env } from "cloudflare:workers";
+import {
+  useLoaderData,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+} from "react-router";
 import Bio from "~/components/Bio";
 import { ContactForm } from "~/components/ContactForm";
 import ExternalLinks from "~/components/ExternalLinks";
@@ -8,7 +11,6 @@ import Faq from "~/components/Faq";
 import Footer from "~/components/Footer";
 import profile from "~/images/profile.jpg";
 import styles from "~/styles/_index.module.css";
-import { Env } from "~/types/Env";
 
 export const meta: MetaFunction = () => {
   return [
@@ -21,13 +23,13 @@ export const meta: MetaFunction = () => {
   ];
 };
 
-export const loader = ({ context, request }: LoaderFunctionArgs) => {
+export const loader = ({ request }: LoaderFunctionArgs) => {
   // Set by the contact form redirect when JavaScript is unavailable.
   const contact = new URL(request.url).searchParams.get("contact");
   const contactStatus: "success" | "error" | undefined =
     contact === "success" || contact === "error" ? contact : undefined;
   return {
-    TURNSTILE_SITE_KEY_PUBLIC: (context.env as Env).TURNSTILE_SITE_KEY_PUBLIC,
+    TURNSTILE_SITE_KEY_PUBLIC: env.TURNSTILE_SITE_KEY_PUBLIC,
     contactStatus,
   };
 };
