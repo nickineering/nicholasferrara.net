@@ -4,11 +4,11 @@
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  // Remix and gtag use inline scripts.
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com",
-  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
-  "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com",
+  // Remix uses inline scripts. Cloudflare Web Analytics is injected at the edge.
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "connect-src 'self' https://cloudflareinsights.com",
   "frame-src https://challenges.cloudflare.com",
   "font-src 'self' data:",
   "form-action 'self'",

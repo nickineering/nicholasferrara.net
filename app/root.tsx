@@ -1,4 +1,4 @@
-import type { LinksFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
+import type { LinksFunction } from "@remix-run/cloudflare";
 import { cssBundleHref } from "@remix-run/css-bundle";
 import {
   Links,
@@ -8,30 +8,17 @@ import {
   Scripts,
   ScrollRestoration,
   isRouteErrorResponse,
-  useLoaderData,
   useRouteError,
 } from "@remix-run/react";
+import picoStyles from "@picocss/pico/css/pico.red.min.css";
 import { ClientOnly } from "./components/ClientOnly";
-import GoogleAnalytics from "./components/GoogleAnalytics";
-import { Env } from "./types/Env";
 
 export const links: LinksFunction = () => [
-  {
-    rel: "stylesheet",
-    href: "https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.red.min.css",
-  },
+  { rel: "stylesheet", href: picoStyles },
   ...(cssBundleHref ? [{ rel: "stylesheet", href: cssBundleHref }] : []),
 ];
 
-export const loader = ({
-  context,
-}: LoaderFunctionArgs & { context: { env: Env } }) => {
-  return { gaTrackingId: context.env.GA_TRACKING_ID };
-};
-
 export default function App() {
-  const { gaTrackingId } = useLoaderData<typeof loader>();
-
   return (
     <html lang="en" data-theme="dark">
       <head>
@@ -41,7 +28,6 @@ export default function App() {
         <Links />
       </head>
       <body>
-        <GoogleAnalytics gaTrackingId={gaTrackingId} />
         <Outlet />
         <ScrollRestoration />
         <Scripts />
