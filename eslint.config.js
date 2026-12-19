@@ -16,6 +16,7 @@ const gitignorePath = path.resolve(__dirname, ".gitignore");
 
 export default tseslint.config(
   includeIgnoreFile(gitignorePath),
+  { ignores: ["worker-configuration.d.ts", ".react-router/**"] },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     extends: [
@@ -52,6 +53,10 @@ export default tseslint.config(
       ...eslintPluginImport.configs.typescript.rules,
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-non-null-assertion": "off",
+      "import/no-unresolved": [
+        "error",
+        { ignore: ["^virtual:", "^cloudflare:", "\\?url$"] },
+      ],
     },
     settings: {
       react: {

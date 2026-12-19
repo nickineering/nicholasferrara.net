@@ -6,5 +6,5 @@
   Cache-Control: public, max-age=86400
 /robots.txt
   Cache-Control: public, max-age=3600
-/build/*
+/assets/*
   Cache-Control: public, max-age=31536000, immutable

@@ -1,9 +1,8 @@
-import { Env } from "~/types/Env";
+import { env } from "cloudflare:workers";
 
 export const checkTurnstileForm = async (
   formData: FormData,
   request: Request,
-  env: Env,
 ): Promise<any> => {
   const token = formData.get("cf-turnstile-response");
   const ip =

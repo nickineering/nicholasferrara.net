@@ -1,5 +1,5 @@
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import { ClientOnly } from "~/components/ClientOnly";
 import styles from "~/styles/_index.module.css";
 
@@ -27,9 +27,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 }: ContactFormProps) => {
   const [status, setStatus] = useState<ContactStatus>(initialStatus ?? "idle");
   const [errorMessage, setErrorMessage] = useState(FALLBACK_ERROR_MESSAGE);
-  const turnstileRef = useRef<TurnstileInstance>();
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     setStatus("sending");

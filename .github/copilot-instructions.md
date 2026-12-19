@@ -1,25 +1,27 @@
 # Copilot Instructions
 
-This is Nicholas Ferrara's personal portfolio site built with Remix and deployed
-on Cloudflare Workers.
+This is Nicholas Ferrara's personal portfolio site built with React Router 8
+(framework mode) and deployed on Cloudflare Workers.
 
 ## Architecture Overview
 
 **Deployment Pattern**: The app is a single Cloudflare Worker with static
 assets, where:
 
-- Main app renders at the edge via `server.ts` using `createRequestHandler` from
-  `@remix-run/cloudflare`
-- `/api/contact_form` is handled in `server.ts` before Remix, by
+- Main app renders at the edge via `workers/app.ts` using `createRequestHandler`
+  from `react-router` and the `virtual:react-router/server-build` module
+- `/api/contact_form` is handled in `workers/app.ts` before React Router, by
   `app/server/contactForm.tsx`
 - Static assets in `public/` are served by Workers static assets before the
   Worker runs (`public/_headers` sets their headers)
-- Environment-specific bindings are injected via the `Env` type
+- Bindings are read with `import { env } from "cloudflare:workers"`; their types
+  live in the generated `worker-configuration.d.ts` (`npx wrangler types`)
 
 **Key Files**:
 
-- `server.ts` - Worker entry point
-- `remix.config.js` - Configures edge-compatible build settings
+- `workers/app.ts` - Worker entry point
+- `vite.config.ts` - Vite with the Cloudflare and React Router plugins
+- `react-router.config.ts` / `app/routes.ts` - Framework config and file routes
 - `wrangler.toml` - Cloudflare deployment configuration
 - `app/server/contactForm.tsx` - Contact form handler
 - `app/server/securityHeaders.ts` - CSP and other headers for Worker responses
@@ -28,24 +30,26 @@ assets, where:
 
 **Server Commands**:
 
-- `npm run dev` - Starts Remix in manual mode + `wrangler dev` on port 8788
-- `npm run start` - Production preview via Wrangler only
+- `npm run dev` - Vite dev server running the Worker in workerd on port 8788
+- `npm run preview` - Production build served locally by `vite preview`
 - Visual testing: `npm run vis` (test) / `npm run vis:update` (approve changes)
 
 **Critical Dependencies**:
 
 - Environment variables in `.dev.vars` (copy from `.dev-example.vars`)
 - Playwright browsers: `npx playwright install chromium` for visual tests
-- Node 18+ required for Cloudflare Workers compatibility
+- Node 22.22+ (React Router 8 minimum)
 
 ## Project-Specific Patterns
 
 **Environment Context Pattern**:
 
 ```tsx
-// Loaders receive Cloudflare bindings via context
-export const loader = ({ context }: LoaderFunctionArgs) => {
-  return { apiKey: (context.env as Env).SOME_API_KEY };
+// Loaders read Cloudflare bindings directly
+import { env } from "cloudflare:workers";
+
+export const loader = () => {
+  return { siteKey: env.TURNSTILE_SITE_KEY_PUBLIC };
 };
 ```
 
@@ -74,12 +78,10 @@ the script.
 
 ## Cloudflare-Specific Considerations
 
-**Build Configuration**: `remix.config.js` includes Cloudflare-specific
-settings:
-
-- `serverConditions: ["workerd", "worker", "browser"]` for edge compatibility
-- `serverDependenciesToBundle: "all"` to include all deps in edge bundle
-- Output goes to `build/worker/index.js`, the `main` in `wrangler.toml`
+**Build Configuration**: `@cloudflare/vite-plugin` builds the Worker (SSR
+environment) and client assets into `build/`, and writes
+`build/server/wrangler.json`, which `wrangler deploy` picks up automatically.
+React 19 is required by React Router 8.
 
 **Styling**: Uses Pico CSS framework with dark theme, CSS modules for component
 styles.

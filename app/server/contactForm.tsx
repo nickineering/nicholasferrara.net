@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { Env } from "~/types/Env";
+import { env } from "cloudflare:workers";
 import { checkTurnstileForm } from "~/util/checkTurnstileForm";
 import { ContactEmailTemplate } from "~/emails/contact";
 
@@ -27,16 +27,15 @@ function respond(
   return new Response(JSON.stringify(body), { headers, status });
 }
 
-const isDev = process.env.NODE_ENV === "development";
+const isDev = import.meta.env.DEV;
 
 export async function handleContactForm(
   request: Request,
-  env: Env,
   testWithFakeEmail = isDev,
 ): Promise<Response> {
   const formData = await request.formData();
 
-  const turnstileOutcome = await checkTurnstileForm(formData, request, env);
+  const turnstileOutcome = await checkTurnstileForm(formData, request);
   if (!turnstileOutcome.success) {
     return respond(
       request,

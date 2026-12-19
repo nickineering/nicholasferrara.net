@@ -4,7 +4,7 @@
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  // Remix uses inline scripts. Cloudflare Web Analytics beacon is loaded from root.tsx.
+  // React Router uses inline scripts. Cloudflare Web Analytics beacon is loaded from root.tsx.
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",

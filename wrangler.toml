@@ -1,16 +1,12 @@
 name = "nicholasferrara-net"
-main = "build/worker/index.js"
-compatibility_date = "2025-07-18"
+main = "./workers/app.ts"
+compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = true
 
 routes = [
   { pattern = "nicholasferrara.net", custom_domain = true },
 ]
-
-[assets]
-directory = "./public"
-binding = "ASSETS"
 
 [observability]
 enabled = true
@@ -19,3 +15,8 @@ enabled = true
 # TURNSTILE_SECRET_KEY are Worker secrets set in the dashboard.
 [vars]
 TURNSTILE_SITE_KEY_PUBLIC = "0x4AAAAAAA6fRQQyyHH5QjaH"
+
+# PR preview builds (wrangler preview). Uses Cloudflare's always-pass Turnstile
+# test key because preview hostnames aren't on the widget's allowed domains.
+[previews.vars]
+TURNSTILE_SITE_KEY_PUBLIC = "1x00000000000000000000AA"
