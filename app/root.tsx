@@ -31,6 +31,13 @@ export default function App() {
         <Outlet />
         <ScrollRestoration />
         <Scripts />
+        {/* Cloudflare Web Analytics. Automatic injection doesn't apply to
+            Worker responses, so the beacon is added here. The token is public. */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "dc81b4e6cf9d473c989c166d7c5bdd8c"}'
+        />
         <ClientOnly>
           <LiveReload />
         </ClientOnly>
