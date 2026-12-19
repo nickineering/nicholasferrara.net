@@ -10,13 +10,11 @@ import {
   isRouteErrorResponse,
   useRouteError,
 } from "@remix-run/react";
+import picoStyles from "@picocss/pico/css/pico.red.min.css";
 import { ClientOnly } from "./components/ClientOnly";
 
 export const links: LinksFunction = () => [
-  {
-    rel: "stylesheet",
-    href: "https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.red.min.css",
-  },
+  { rel: "stylesheet", href: picoStyles },
   ...(cssBundleHref ? [{ rel: "stylesheet", href: cssBundleHref }] : []),
 ];
 
