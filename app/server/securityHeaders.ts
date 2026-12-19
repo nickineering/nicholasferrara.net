@@ -6,7 +6,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   // Remix uses inline scripts. Cloudflare Web Analytics is injected at the edge.
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
-  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "connect-src 'self' https://cloudflareinsights.com",
   "frame-src https://challenges.cloudflare.com",
