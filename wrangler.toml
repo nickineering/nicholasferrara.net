@@ -14,3 +14,8 @@ binding = "ASSETS"
 
 [observability]
 enabled = true
+
+# Public Turnstile site key (safe to commit). RESEND_API_KEY and
+# TURNSTILE_SECRET_KEY are Worker secrets set in the dashboard.
+[vars]
+TURNSTILE_SITE_KEY_PUBLIC = "0x4AAAAAAA6fRQQyyHH5QjaH"
