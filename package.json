@@ -28,7 +28,7 @@
     "resend": "^6.50.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.3",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^9.39.5",
     "@react-router/dev": "^8.5.5",
