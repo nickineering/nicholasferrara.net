@@ -23,7 +23,7 @@
     "isbot": "^5.2.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-email": "^6.11.21",
+    "react-email": "^6.11.23",
     "react-router": "^8.5.5",
     "resend": "^6.50.0"
   },
